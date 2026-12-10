@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Tesla uslubidagi interaktiv elektromobil va energiya mahsulotlari namoyish sayti.">
+  <title>TESLA — Elektr kelajagi | Interaktiv demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-ribbon">MUSTAQIL O‘QUV DEMOSI · RASMIY TESLA SAYTI EMAS</div>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top" aria-label="Bosh sahifa">T E S L A</a>
+    <nav class="main-nav" aria-label="Asosiy menyu">
+      <button class="nav-link" data-menu="vehicles">Avtomobillar</button>
+      <button class="nav-link" data-menu="energy">Energiya</button>
+      <a class="nav-link" href="#charging">Quvvatlash</a>
+      <a class="nav-link" href="#discover">Kashf eting</a>
+      <a class="nav-link" href="#shop">Do‘kon</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="helpBtn" aria-label="Yordam" title="Yordam">?</button>
+      <button class="icon-button" id="regionBtn" aria-label="Hudud" title="Hudud">◎</button>
+      <button class="icon-button" id="accountBtn" aria-label="Hisob" title="Hisob">♙</button>
+      <button class="icon-button cart-trigger" id="cartBtn" aria-label="Savat" title="Savat">▱ <span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+    </div>
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <div class="mega-products" id="megaProducts"></div>
+      <div class="mega-side">
+        <a href="#inventory">Mavjud avtomobillar</a>
+        <a href="#compare">Modellarni taqqoslash</a>
+        <a href="#discover">Xususiyatlar</a>
+        <a href="#charging">Quvvatlash tarmog‘i</a>
+      </div>
+    </div>
+    <div class="mobile-menu-panel" id="mobileMenuPanel">
+      <a href="#vehicles">Avtomobillar</a><a href="#energy">Energiya</a><a href="#charging">Quvvatlash</a><a href="#discover">Kashf eting</a><a href="#shop">Do‘kon</a><a href="#inventory">Mavjud avtomobillar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Asosiy banner">
+      <div class="hero-slides" id="heroSlides">
+        <article class="hero-slide active" data-slide="0" style="--hero-image:url('https://images.pexels.com/photos/12554296/pexels-photo-12554296.jpeg?auto=compress&cs=tinysrgb&w=2200')">
+          <div class="hero-content"><p class="eyebrow light">YANGI AVLOD ELEKTROMOBILLARI</p><h1>Model Y</h1><p class="hero-subtitle">Har bir yo‘lga mos. Har bir kun uchun.</p><div class="hero-actions"><button class="btn btn-light" data-config="Model Y">Konfiguratsiya</button><a class="btn btn-ghost-light" href="#vehicles">Batafsil</a></div></div>
+          <span class="hero-footnote">Rasmlar namoyish maqsadida. Jihozlar model va hududga qarab farq qiladi.</span>
+        </article>
+        <article class="hero-slide" data-slide="1" style="--hero-image:url('https://images.pexels.com/photos/35736787/pexels-photo-35736787.jpeg?auto=compress&cs=tinysrgb&w=2200')">
+          <div class="hero-content"><p class="eyebrow light">ELEKTR SEDAN</p><h1>Model 3</h1><p class="hero-subtitle">Minimal dizayn. Maksimal qulaylik.</p><div class="hero-actions"><button class="btn btn-light" data-config="Model 3">Konfiguratsiya</button><a class="btn btn-ghost-light" href="#vehicles">Batafsil</a></div></div>
+        </article>
+        <article class="hero-slide" data-slide="2" style="--hero-image:url('https://images.pexels.com/photos/24734499/pexels-photo-24734499.jpeg?auto=compress&cs=tinysrgb&w=2200')">
+          <div class="hero-content"><p class="eyebrow light">BUTUNLAY YANGI TURDAGI PICKUP</p><h1>Cybertruck</h1><p class="hero-subtitle">Kuchli. Bardoshli. O‘zgacha.</p><div class="hero-actions"><button class="btn btn-light" data-config="Cybertruck">Konfiguratsiya</button><a class="btn btn-ghost-light" href="#vehicles">Batafsil</a></div></div>
+        </article>
+        <article class="hero-slide" data-slide="3" style="--hero-image:url('https://images.pexels.com/photos/35736787/pexels-photo-35736787.jpeg?auto=compress&cs=tinysrgb&w=2200')">
+          <div class="hero-content"><p class="eyebrow light">ELEKTR HARAKATLANISH KELAJAGI</p><h1>Yangi tajriba</h1><p class="hero-subtitle">Texnologiya va kundalik hayot birlashadi.</p><div class="hero-actions"><a class="btn btn-light" href="#discover">Kashf eting</a><a class="btn btn-ghost-light" href="#vehicles">Modellar</a></div></div>
+        </article>
+      </div>
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Oldingi banner">‹</button><button class="hero-arrow next" id="heroNext" aria-label="Keyingi banner">›</button>
+      <div class="hero-dots" id="heroDots"><button class="active" aria-label="1-banner"></button><button aria-label="2-banner"></button><button aria-label="3-banner"></button><button aria-label="4-banner"></button></div>
+      <div class="hero-bottom-hint">PASTGA SURING <span>⌄</span></div>
+    </section>
+
+    <section class="vehicle-section section-pad" id="vehicles">
+      <div class="section-heading"><div><p class="eyebrow">ELEKTR AVTOMOBILLAR</p><h2>O‘zingizga mos modelni tanlang</h2></div><a class="text-link" href="#compare">Modellarni taqqoslash ↗</a></div>
+      <div class="vehicle-grid" id="vehicleGrid"></div>
+    </section>
+
+    <section class="feature-split" id="discover">
+      <div class="feature-image" style="background-image:url('https://images.pexels.com/photos/264471/pexels-photo-264471.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+      <div class="feature-copy">
+        <p class="eyebrow">TEXNOLOGIYA</p><h2>Har bir safarda ko‘proq imkoniyat</h2><p>Haydovchiga yordam beruvchi funksiyalar, xarita, xavfsizlik va dasturiy yangilanishlar bir butun tajriba sifatida ishlab chiqilgan.</p>
+        <div class="feature-points"><div><b>01</b><span>Haydovchiga yordam</span></div><div><b>02</b><span>Doimiy dasturiy yangilanishlar</span></div><div><b>03</b><span>Ulangan mobil ilova</span></div></div>
+        <a class="btn btn-dark" href="https://www.tesla.com/features" target="_blank" rel="noopener">Rasmiy xususiyatlar</a>
+      </div>
+    </section>
+
+    <section class="compare-section section-pad" id="compare">
+      <div class="section-heading"><div><p class="eyebrow">TAQQOSLASH</p><h2>Modellarni yonma-yon ko‘ring</h2></div><p class="muted">Ma’lumotlar ko‘rgazmali demo uchun. Aniq texnik ko‘rsatkichlarni rasmiy model sahifasidan tekshiring.</p></div>
+      <div class="compare-controls" id="compareControls"></div>
+      <div class="compare-table-wrap"><table class="compare-table" id="compareTable"><thead></thead><tbody></tbody></table></div>
+      <a class="text-link" href="https://www.tesla.com/compare" target="_blank" rel="noopener">Rasmiy taqqoslash sahifasi ↗</a>
+    </section>
+
+    <section class="inventory-section section-pad" id="inventory">
+      <div class="section-heading"><div><p class="eyebrow">MAVJUD AVTOMOBILLAR</p><h2>Inventarni ko‘rib chiqing</h2></div><p class="muted">Quyidagi ro‘yxat namoyish ma’lumotlari, real ombor qoldig‘i emas.</p></div>
+      <div class="inventory-filters"><label>Model<select id="inventoryModel"><option value="all">Barcha modellar</option><option>Model Y</option><option>Model 3</option><option>Cybertruck</option></select></label><label>Holati<select id="inventoryState"><option value="all">Barchasi</option><option value="new">Yangi</option><option value="used">Ishlatilgan</option></select></label><label>Rang<select id="inventoryColor"><option value="all">Barcha ranglar</option><option>Oq</option><option>Qora</option><option>Ko‘k</option><option>Kulrang</option></select></label><button class="btn btn-dark" id="resetInventory">Filtrlarni tozalash</button></div>
+      <div class="inventory-grid" id="inventoryGrid"></div>
+      <p class="empty-state hidden" id="inventoryEmpty">Tanlangan filtrlar bo‘yicha namoyish avtomobili topilmadi.</p>
+    </section>
+
+    <section class="energy-section" id="energy">
+      <div class="energy-backdrop" style="background-image:url('https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=2000')"></div>
+      <div class="energy-overlay"></div>
+      <div class="energy-content"><p class="eyebrow light">UY VA BIZNES UCHUN ENERGIYA</p><h2>Quvvatni o‘zingiz boshqaring</h2><p>Quyosh energiyasi, uy akkumulyatori va yirik energiya saqlash yechimlari.</p><div class="energy-tabs" role="tablist"><button class="active" data-energy="powerwall">Powerwall</button><button data-energy="solar">Quyosh panellari</button><button data-energy="megapack">Megapack</button></div><div class="energy-tab-copy" id="energyTabCopy"><h3>Powerwall</h3><p>Uy uchun energiyani saqlash va kerak paytda foydalanish konsepsiyasi.</p><a class="btn btn-light" href="https://www.tesla.com/energy" target="_blank" rel="noopener">Energiya yechimlari</a></div></div>
+    </section>
+
+    <section class="energy-calculator section-pad">
+      <div class="calculator-copy"><p class="eyebrow">ENERGIYA HISOBLAGICHI</p><h2>Uy energiya sarfini baholang</h2><p>Oylik elektr xarajatini kiriting. Natija faqat ko‘rgazmali hisob-kitob; haqiqiy tejash hudud, tarif va tizimga bog‘liq.</p></div>
+      <div class="calculator-card"><label for="monthlyBill">Oylik elektr xarajati (so‘m)</label><input id="monthlyBill" type="number" min="0" step="10000" value="600000"><div class="range-label"><span>0</span><span>5 000 000 so‘m</span></div><input id="billRange" type="range" min="0" max="5000000" step="50000" value="600000"><div class="estimate"><small>Namoyish bo‘yicha taxminiy 25% samaradorlik misoli</small><strong id="savingEstimate">150 000 so‘m</strong><span>oyiga</span></div><p class="fine-print">Bu rasmiy taklif emas va kafolatlangan tejashni anglatmaydi.</p></div>
+    </section>
+
+    <section class="charging-section section-pad" id="charging">
+      <div class="charging-copy"><p class="eyebrow">QUVVATLASH</p><h2>Safaringizga quvvat qo‘shing</h2><p>Uyda quvvatlash yoki yo‘ldagi quvvatlash tarmog‘i haqida ma’lumot oling.</p><div class="charge-search"><input id="chargeLocation" type="search" placeholder="Shahar yoki hudud nomi" value="Toshkent"><button class="btn btn-dark" id="chargeSearchBtn">Qidirish</button></div><div class="charge-result" id="chargeResult">Toshkent bo‘yicha namoyish natijasi. Haqiqiy stansiyalar xaritasini rasmiy saytda ko‘ring.</div><a class="text-link" href="https://www.tesla.com/findus" target="_blank" rel="noopener">Rasmiy joylashuv xaritasi ↗</a></div>
+      <div class="charging-visual"><div class="map-card"><div class="map-grid"></div><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div><span class="map-pin pin-one">⚡</span><span class="map-pin pin-two">⚡</span><span class="map-pin pin-three">⚡</span><div class="map-label">SUPERCHARGING<br><small>Namoyish xaritasi</small></div></div></div>
+    </section>
+
+    <section class="safety-section">
+      <div class="safety-image" style="background-image:url('https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div><div class="safety-copy"><p class="eyebrow light">XAVFSIZLIK</p><h2>Har bir detalda xavfsizlik</h2><p>Faol va passiv xavfsizlik yechimlari haydovchiga vaziyatni yaxshiroq kuzatishga yordam beradi.</p><a class="btn btn-light" href="https://www.tesla.com/safety" target="_blank" rel="noopener">Xavfsizlik haqida</a></div>
+    </section>
+
+    <section class="shop-section section-pad" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">TESLA DO‘KONI</p><h2>Avtomobilingiz uchun aksessuarlar</h2></div><button class="btn btn-outline" id="openCartFromShop">Savatni ko‘rish <span id="shopCartCount">0</span></button></div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <section class="faq-section section-pad" id="faq">
+      <div><p class="eyebrow">YORDAM</p><h2>Ko‘p beriladigan savollar</h2></div>
+      <div class="faq-list">
+        <details><summary>Bu rasmiy Tesla saytimı?</summary><p>Yo‘q. Bu mustaqil o‘quv/demo loyiha. Tesla bilan bog‘liq rasmiy buyurtma, hisob yoki to‘lov tizimiga ulanmagan.</p></details>
+        <details><summary>Konfigurator haqiqiy buyurtma yuboradimi?</summary><p>Yo‘q. Tanlovlar faqat shu sahifada ko‘rsatiladi. Haqiqiy konfiguratsiya va buyurtma uchun Tesla rasmiy saytiga o‘ting.</p></details>
+        <details><summary>Inventar va quvvatlash stansiyalari real vaqt rejimidami?</summary><p>Yo‘q. Bu sahifadagi inventar va xarita namoyish uchun. Jonli ma’lumotlar uchun rasmiy Tesla xizmatlari va tegishli hududda mavjud API kerak.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><a class="wordmark footer-mark" href="#top">T E S L A</a><p>Elektr kelajagi sari.</p></div>
+    <div class="footer-links"><div><b>Avtomobillar</b><a href="#vehicles">Model Y</a><a href="#vehicles">Model 3</a><a href="#vehicles">Cybertruck</a><a href="#compare">Taqqoslash</a></div><div><b>Energiya</b><a href="#energy">Powerwall</a><a href="#energy">Quyosh panellari</a><a href="#energy">Megapack</a><a href="#charging">Quvvatlash</a></div><div><b>Yordam</b><a href="#faq">Savollar</a><a href="https://www.tesla.com/support" target="_blank" rel="noopener">Rasmiy yordam</a><a href="https://www.tesla.com/contact" target="_blank" rel="noopener">Aloqa</a></div><div><b>Rasmiy havolalar</b><a href="https://www.tesla.com/" target="_blank" rel="noopener">Tesla.com</a><a href="https://www.tesla.com/account" target="_blank" rel="noopener">Tesla Account</a><a href="https://www.tesla.com/findus" target="_blank" rel="noopener">Joylashuvlar</a></div></div>
+    <div class="footer-bottom"><span>© 2026 TESLA CONCEPT DEMO</span><span>Mustaqil namoyish loyihasi. Tesla, uning mahsulotlari va logotiplari tegishli egalariga tegishli.</span><a href="#top">Yuqoriga ↑</a></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <section class="modal config-modal" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+    <button class="modal-close" data-close aria-label="Yopish">×</button><div class="modal-heading"><p class="eyebrow">INTERAKTIV KONFIGURATOR</p><h2 id="configTitle">Model Y</h2><p>Variantlarni tanlang. Tanlovingiz ushbu demo oynasida ko‘rsatiladi.</p></div>
+    <div class="config-layout"><div class="config-preview" id="configPreview"><img id="configImage" src="https://images.pexels.com/photos/12554296/pexels-photo-12554296.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Elektromobil ko‘rinishi"><span class="preview-model" id="previewModel">MODEL Y</span></div><div class="config-options">
+      <fieldset><legend>Model turi</legend><div class="choice-row" id="trimChoices"><button class="choice active" data-trim="Long Range">Long Range</button><button class="choice" data-trim="Performance">Performance</button></div></fieldset>
+      <fieldset><legend>Tashqi rang</legend><div class="swatches"><button class="swatch active" data-color="Pearl White" style="--swatch:#e9e9e7" aria-label="Pearl White"></button><button class="swatch" data-color="Stealth Grey" style="--swatch:#62666c" aria-label="Stealth Grey"></button><button class="swatch" data-color="Solid Black" style="--swatch:#17191d" aria-label="Solid Black"></button><button class="swatch" data-color="Ultra Red" style="--swatch:#961d24" aria-label="Ultra Red"></button><button class="swatch" data-color="Deep Blue" style="--swatch:#1c314a" aria-label="Deep Blue"></button></div><small id="colorName">Pearl White</small></fieldset>
+      <fieldset><legend>G‘ildirak</legend><div class="choice-row" id="wheelChoices"><button class="choice active" data-wheel="Standart">Standart</button><button class="choice" data-wheel="Sport">Sport</button></div></fieldset>
+      <fieldset><legend>Salon</legend><div class="choice-row" id="interiorChoices"><button class="choice active" data-interior="Qora">Qora</button><button class="choice" data-interior="Oq">Oq</button></div></fieldset>
+      <div class="config-summary"><div><span>Tanlangan model</span><b id="summaryModel">Model Y · Long Range</b></div><div><span>Tashqi rang</span><b id="summaryColor">Pearl White</b></div><div><span>G‘ildirak / salon</span><b id="summaryFinish">Standart / Qora</b></div></div>
+      <button class="btn btn-dark full-width" id="saveConfig">Tanlovni saqlash</button><p class="fine-print">Narx va buyurtma shartlari bu demo ichida ko‘rsatilmaydi. Rasmiy narxlar hududga qarab farq qiladi.</p><a class="text-link" id="officialConfigLink" href="https://www.tesla.com/modely/design" target="_blank" rel="noopener">Rasmiy konfigurator ↗</a>
+    </div></div>
+  </section>
+
+  <section class="modal info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><button class="modal-close" data-close>×</button><p class="eyebrow">TESLA CONCEPT</p><h2 id="infoTitle">Ma’lumot</h2><p id="infoText"></p><a class="btn btn-dark" id="infoLink" href="https://www.tesla.com/" target="_blank" rel="noopener">Rasmiy saytga o‘tish</a></section>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Savat"><div class="cart-header"><h2>Savat</h2><button class="modal-close" id="closeCart">×</button></div><div class="cart-items" id="cartItems"><p class="empty-cart">Savat hozircha bo‘sh.</p></div><div class="cart-footer"><div class="cart-total"><span>Namoyish jami</span><b id="cartTotal">$0</b></div><p class="fine-print">Savat faqat demo uchun. Haqiqiy xarid yoki to‘lov bajarilmaydi.</p><button class="btn btn-dark full-width" id="checkoutBtn">Buyurtma jarayonini ko‘rish</button></div></aside>
+
+  <section class="modal request-modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><button class="modal-close" data-close>×</button><p class="eyebrow">ALOQA</p><h2 id="requestTitle">Maslahat so‘rash</h2><p>Bu forma demo rejimida ishlaydi va ma’lumotlarni serverga yubormaydi.</p><form id="requestForm"><label>Ismingiz<input name="name" autocomplete="name" required minlength="2" placeholder="Ismingiz"></label><label>Qiziqayotgan model<select name="model"><option>Model Y</option><option>Model 3</option><option>Cybertruck</option><option>Energiya yechimlari</option></select></label><label>Savolingiz<textarea name="message" rows="3" placeholder="Savolingizni yozing"></textarea></label><button class="btn btn-dark full-width" type="submit">Demo so‘rovni yuborish</button><div class="form-result" id="requestResult" aria-live="polite"></div></form></section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
